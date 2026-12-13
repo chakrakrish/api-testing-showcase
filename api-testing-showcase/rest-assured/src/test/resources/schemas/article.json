@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["article"],
+  "properties": {
+    "article": {
+      "type": "object",
+      "required": ["slug", "title", "description", "body", "tagList", "author"],
+      "properties": {
+        "slug": {"type": "string"},
+        "title": {"type": "string"},
+        "description": {"type": "string"},
+        "body": {"type": "string"},
+        "tagList": {"type": "array", "items": {"type": "string"}},
+        "author": {
+          "type": "object",
+          "required": ["username"],
+          "properties": {"username": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

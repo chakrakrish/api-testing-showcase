@@ -1,0 +1,12 @@
+{
+  "name": "api-testing-showcase",
+  "private": true,
+  "description": "Postman collection for the RealWorld (Conduit) API, run with Newman",
+  "scripts": {
+    "test:postman": "newman run postman/conduit.postman_collection.json -e postman/conduit.postman_environment.json -r cli,htmlextra,junit --reporter-htmlextra-export reports/postman/report.html --reporter-junit-export reports/postman/junit.xml"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
