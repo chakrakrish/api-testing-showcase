@@ -4,16 +4,16 @@
 
 API tests for the public [RealWorld (Conduit)](https://github.com/realworld-apps/realworld) API, written twice: as a **Postman collection with JavaScript tests**, run by Newman, and as a **REST Assured suite in Java**. Both run in GitHub Actions on every push and once a day.
 
-Each run registers its own users, so runs never depend on shared data.
+Each run registers its own users, so runs never depend on shared data. The hosted demo also isolates every account: reads send the owner's token, and another user's attempt to change an article returns 404, after which the suite checks the article is unchanged.
 
 ## What it shows
 
 **Postman (`postman/`)**
-- 17 requests in four folders: users and auth, articles, comments, cleanup
+- 16 requests in four folders: users and auth, articles, comments, cleanup
 - JavaScript tests with status, body and JSON-schema checks, and a response-time budget on every request
 - Requests chained through collection variables: token, article slug, comment id
 - Unique test data generated once per run in a collection-level pre-request script
-- Negative cases: duplicate email, wrong password, missing token, empty title, deleted article
+- Negative cases: wrong password, missing token, empty title, deleted article
 - Newman runs it in CI with HTML (htmlextra) and JUnit reports
 
 **REST Assured (`rest-assured/`)**

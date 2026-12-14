@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.anyOf;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 
 import io.github.chakrakrish.conduit.Config;
 import io.github.chakrakrish.conduit.api.ConduitClient;
@@ -82,15 +83,18 @@ class ArticlesApiTest {
     @DisplayName("API-A09 Another user cannot update or delete the article")
     void otherUserIsForbidden() {
         String other = api.registerAndGetToken(NewUser.unique(Config.PASSWORD));
-        api.updateArticle(other, slug, Map.of("body", "Hijacked")).then().statusCode(anyOf(is(401), is(403)));
-        api.deleteArticle(other, slug).then().statusCode(anyOf(is(401), is(403)));
+        // 401/403 on a shared backend; 404 on the hosted demo, where accounts cannot see each other's data
+        api.updateArticle(other, slug, Map.of("body", "Hijacked")).then().statusCode(anyOf(is(401), is(403), is(404)));
+        api.deleteArticle(other, slug).then().statusCode(anyOf(is(401), is(403), is(404)));
+        // Whatever the status, the author's article must be unchanged and still there
+        api.getArticle(token, slug).then().statusCode(200).body("article.body", not(equalTo("Hijacked")));
     }
 
     @Test
     @DisplayName("API-A08 A deleted article returns 404")
     void deletedArticleIsGone() {
         api.deleteArticle(token, slug).then().statusCode(anyOf(is(200), is(204)));
-        api.getArticle(slug).then().statusCode(404);
+        api.getArticle(token, slug).then().statusCode(404);
         slug = null;
     }
 }

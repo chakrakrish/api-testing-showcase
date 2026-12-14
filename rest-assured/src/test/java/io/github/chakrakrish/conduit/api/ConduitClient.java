@@ -53,8 +53,9 @@ public class ConduitClient {
         return as(token).body(Envelope.of("article", article)).post("/articles");
     }
 
-    public Response getArticle(String slug) {
-        return as(null).get("/articles/{slug}", slug);
+    /** The hosted demo isolates accounts, so reads send the reader's token. */
+    public Response getArticle(String token, String slug) {
+        return as(token).get("/articles/{slug}", slug);
     }
 
     public Response updateArticle(String token, String slug, Map<String, Object> fields) {

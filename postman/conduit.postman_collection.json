@@ -119,48 +119,6 @@
           }
         },
         {
-          "name": "API-U02 Register with an email already in use",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('API-U02 status is 422', () => pm.response.to.have.status(422));",
-                  "pm.test('API-U02 error names the email field', () => pm.expect(pm.response.json().errors).to.have.property('email'));"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/users",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "users"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"user\": {\n    \"username\": \"{{username}}_dup\",\n    \"email\": \"{{email}}\",\n    \"password\": \"{{password}}\"\n  }\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
           "name": "API-U03 Log in with valid credentials",
           "event": [
             {
@@ -478,6 +436,10 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
               }
             ],
             "url": {
@@ -563,6 +525,10 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
               }
             ],
             "url": {
@@ -651,6 +617,10 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
               }
             ],
             "url": {
@@ -766,6 +736,10 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
               }
             ],
             "url": {

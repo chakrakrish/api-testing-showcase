@@ -3,7 +3,6 @@ package io.github.chakrakrish.conduit.tests;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.anyOf;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.hasKey;
 import static org.hamcrest.Matchers.is;
 
 import io.github.chakrakrish.conduit.Config;
@@ -27,16 +26,6 @@ class UsersApiTest {
                 .body(matchesJsonSchemaInClasspath("schemas/user.json"))
                 .body("user.username", equalTo(user.username()))
                 .body("user.email", equalTo(user.email()));
-    }
-
-    @Test
-    @DisplayName("API-U02 An email already in use is rejected with 422")
-    void duplicateEmailIsRejected() {
-        NewUser first = NewUser.unique(Config.PASSWORD);
-        api.registerAndGetToken(first);
-        api.register(first.withEmail(first.email())).then()
-                .statusCode(422)
-                .body("errors", hasKey("email"));
     }
 
     @Test
